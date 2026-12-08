@@ -1,29 +1,42 @@
-import math
+import torch
+import torch.nn.functional as F
 
-def single_neuron_model(features: list[list[float]], labels: list[int], weights: list[float], bias: float) -> (list[float], float):
-    # Your code here
-    # step 1: initialize empty list
-    probabilities = []
+def single_neuron_model(features: list[list[float]], labels: list[int], weights: list[float], bias: float) -> tuple[list[float], float]:
+    """
+    Simulates a single neuron with sigmoid activation for binary classification.
+    
+    Args:
+        features: List of feature vectors (each a list of floats)
+        labels: List of true binary labels
+        weights: Neuron weights (one per feature)
+        bias: Neuron bias term
+    
+    Returns:
+        Tuple of (predicted probabilities rounded to 4 decimal places, MSE rounded to 4 decimal places)
+    """
+    # Your code here using PyTorch built-ins:
+    # - torch.matmul() for linear combination
+    # - torch.sigmoid() for activation
+    # - torch.nn.functional.mse_loss() for MSE
+    
 
-    # Step 2: Loop through each feature vector
-    for feature_vector in features:
-        # Step 3: Calculate weighted sum
-        z = sum(x * w for x, w in zip(feature_vector, weights))+ bias
+    # Step 1: Convert inputs into tensors
+    X = torch.tensor(features, dtype=torch.float32)
+    W = torch.tensor(weights, dtype=torch.float32)
+    Y = torch.tensor(labels, dtype=torch.float32)
+    b = torch.tensor(bias, dtype=torch.float32)
 
-        # Step 4: Apply sigmoid
-        probability = 1 / (1+ math.exp(-z))
+    # Step 2: Calculate weighted sum
+    z = torch.matmul(X, W) + b
 
-        # Step 5: Store probability
-        probabilities.append(probability)
+    # Step 3: Apply sigmoid activation
+    probabilities = torch.sigmoid(z)
 
-    # Step 6: Calculate MSE
-    mse = sum(
-        (y-p) ** 2 for y, p in zip(labels, probabilities)
-    ) / len(labels)
+    # Step 4: Calculate Mean Squared Error
+    mse = F.mse_loss(probabilities, Y)
 
-    probabilities = [round(p, 4) for p in probabilities]
-
-    mse = round(mse, 4)
-
+    # Step 5: Convert tensors to Python lists and round
+    probabilities = [round(p, 4) for p in probabilities.tolist()]
+    mse = round(mse.item(), 4)
 
     return probabilities, mse
