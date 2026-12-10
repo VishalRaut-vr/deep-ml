@@ -5,7 +5,6 @@ def k_means_clustering(points: list[tuple[float, ...]], k: int, initial_centroid
 
     for _ in range(max_iterations):
 
-
         clusters = [[] for _ in range(k)]
 
         for point in points:
@@ -19,14 +18,15 @@ def k_means_clustering(points: list[tuple[float, ...]], k: int, initial_centroid
                 )**0.5
 
                 distances.append(distance)
-
+            
             cluster_index = distances.index(min(distances))
             clusters[cluster_index].append(point)
         
+
         new_centroids = []
 
         for cluster in clusters:
- 
+
             if len(cluster) == 0:
                 new_centroids.append(centroids[len(new_centroids)])
 
@@ -37,14 +37,15 @@ def k_means_clustering(points: list[tuple[float, ...]], k: int, initial_centroid
                 )
 
                 new_centroids.append(new_centroid)
-        
+            
         if centroids == new_centroids:
             break
         
         centroids = new_centroids
-    
     return[
+
         tuple(round(value, 4) for value in centroid)
+
         for centroid in centroids
     ]
-    
+   
