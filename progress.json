@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T14:00:28.492Z",
+  "generated_at": "2026-12-13T17:20:33.196Z",
   "items": {
     "problem:1": {
       "kind": "problem",
@@ -273,6 +273,19 @@
       "last_pushed_at": "2026-12-11T19:31:20.093Z",
       "language": "python",
       "lines": 19
+    },
+    "problem:12": {
+      "kind": "problem",
+      "id": "12",
+      "title": "Singular Value Decomposition (SVD) of 2x2 Matrix",
+      "difficulty": "hard",
+      "category": "Linear Algebra",
+      "url": "https://www.deep-ml.com/problems/12",
+      "path": "problems/0012-singular-value-decomposition-svd-of-2x2-matrix",
+      "first_solved_at": "2026-12-13T17:20:32.444Z",
+      "last_pushed_at": "2026-12-13T17:20:32.444Z",
+      "language": "python",
+      "lines": 58
     }
   }
 }
