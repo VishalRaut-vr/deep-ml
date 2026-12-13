@@ -16,7 +16,7 @@ def calculate_eigenvalues(matrix: list[list[float | int]]) -> list[float]:
         
         trace = a + d
         det = a * d - b * c
-        discriminant = trace * trace - 4 * det
+        discriminant = trace **2 - 4 * det
         
         if discriminant < 0:
             return [trace / 2.0]
@@ -25,6 +25,6 @@ def calculate_eigenvalues(matrix: list[list[float | int]]) -> list[float]:
         lambda1 = (trace + sqrt_disc) / 2.0
         lambda2 = (trace - sqrt_disc) / 2.0
         
-        return [lambda1, lambda2]   # â Larger first, no sorting
+        return [lambda1, lambda2]   # Ã¢ÂÂ Larger first, no sorting
     
     return []
