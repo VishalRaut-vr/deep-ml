@@ -14,7 +14,6 @@ def svd_2x2_singular_values(A: np.ndarray) -> tuple:
         - Vt: 2x2 orthogonal matrix (transpose of V)
     """
     # Your code here
-
     B = A.T @ A
 
     theta = 0.5 * np.arctan2(
@@ -35,7 +34,6 @@ def svd_2x2_singular_values(A: np.ndarray) -> tuple:
     eigenvalues = np.diag(B_rot)
 
     order = np.argsort(eigenvalues)[::-1]
-
     eigenvalues = eigenvalues[order]
 
     V = V[:, order]
@@ -45,4 +43,3 @@ def svd_2x2_singular_values(A: np.ndarray) -> tuple:
     U = (A @ V) / s
 
     return U, s, V.T
-    
