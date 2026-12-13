@@ -25,6 +25,6 @@ def calculate_eigenvalues(matrix: list[list[float | int]]) -> list[float]:
         lambda1 = (trace + sqrt_disc) / 2.0
         lambda2 = (trace - sqrt_disc) / 2.0
         
-        return [lambda1, lambda2]   # ✅ Larger first, no sorting
+        return [lambda1, lambda2]   # â Larger first, no sorting
     
     return []
