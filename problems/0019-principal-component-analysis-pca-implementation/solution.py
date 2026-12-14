@@ -13,38 +13,37 @@ def pca(data: np.ndarray, k: int) -> np.ndarray:
         Each eigenvector's sign is fixed so its first non-zero element is positive.
     """
     # Your code here
-    # Step 1: Calculate mean and standard deviation
+    # step1: calculate mean and std 
     mean = np.mean(data, axis=0)
-    std = np.std(data, axis=0)
+    std = np.std(data, axis = 0)
 
-    # Step 2: Standardize the data
-    standardized_data = (data - mean) / std
+    #step2: standardized
+    std_data = (data-mean) / std
 
-    # Step 3: Calculate covariance matrix
-    cov_matrix = np.cov(standardized_data, rowvar=False)
+    #step3: cov matrix
+    cov_matrix = np.cov(std_data, rowvar = False)
 
-    # Step 4: Calculate eigenvalues and eigenvectors
+    #step4: eigenvalues and eigenvectors
     eigenvalues, eigenvectors = np.linalg.eigh(cov_matrix)
 
-    # Step 5: Sort eigenvalues in descending order
+    #step5: sort eigenvalues in desc
     order = np.argsort(eigenvalues)[::-1]
     eigenvectors = eigenvectors[:, order]
 
-    # Step 6: Select the first k eigenvectors
-    principal_components = eigenvectors[:, :k].copy()
+    #step6: select the first K eigenvectors
+    principal_comp = eigenvectors[:, :k].copy()
 
-    # Step 7: Apply sign convention
+    #step7: apply sign convection
     for i in range(k):
-
-        nonzero_indices = np.where(
-            np.abs(principal_components[:, i]) > 1e-10
+        non_zero = np.where(
+            np.abs(principal_comp[:, i]) > 1e-10
         )[0]
 
-        if len(nonzero_indices) > 0:
-            first = nonzero_indices[0]
+        if len(non_zero) > 0:
+            first = non_zero[0]
 
-            if principal_components[first, i] < 0:
-                principal_components[:, i] *= -1
-
-    # Step 8: Return principal components
-    return principal_components
+            if principal_comp[first, i] < 0:
+                principal_comp[:, i] *= -1
+    
+    #step8: return pca
+    return principal_comp
