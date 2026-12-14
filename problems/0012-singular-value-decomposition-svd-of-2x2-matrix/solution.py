@@ -21,12 +21,12 @@ def svd_2x2_singular_values(A: np.ndarray) -> tuple:
         B[0,0] - B[1,1]
     )
 
-    cs = np.cos(theta)
-    sin = np.sin(theta)
+    c = np.cos(theta)
+    sn = np.sin(theta)
 
     V = np.array([
-        [cs, -sin],
-        [sin, cs]
+        [c, -sn],
+        [sn, c]
     ])
 
     B_rot = V.T @ B @ V
@@ -34,12 +34,12 @@ def svd_2x2_singular_values(A: np.ndarray) -> tuple:
     eigenvalues = np.diag(B_rot)
 
     order = np.argsort(eigenvalues)[::-1]
-    eigenvalues = eigenvalues[order]
+    eigenvalues = (eigenvalues[order])
 
     V = V[:, order]
+    
+    S = np.sqrt(np.maximum(eigenvalues, 0))
 
-    s = np.sqrt(np.maximum(eigenvalues, 0))
+    U = (A @ V) / S
 
-    U = (A @ V) / s
-
-    return U, s, V.T
+    return U, S, V.T
