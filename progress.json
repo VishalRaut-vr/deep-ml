@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T17:05:30.969Z",
+  "generated_at": "2026-12-16T17:08:58.474Z",
   "items": {
     "problem:1": {
       "kind": "problem",
@@ -322,7 +322,7 @@
       "url": "https://www.deep-ml.com/problems/13",
       "path": "problems/0013-determinant-of-a-4x4-matrix-using-laplace-s-expansion-hard",
       "first_solved_at": "2026-12-16T17:05:33.465Z",
-      "last_pushed_at": "2026-12-16T17:05:33.465Z",
+      "last_pushed_at": "2026-12-16T17:09:00.551Z",
       "language": "python",
       "lines": 29
     }
