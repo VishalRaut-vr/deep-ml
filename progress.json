@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T16:05:10.816Z",
+  "generated_at": "2026-12-29T16:30:17.890Z",
   "items": {
     "problem:1": {
       "kind": "problem",
@@ -377,6 +377,19 @@
       "last_pushed_at": "2026-12-29T16:05:11.328Z",
       "language": "python",
       "lines": 12
+    },
+    "problem:39": {
+      "kind": "problem",
+      "id": "39",
+      "title": "Implementation of Log Softmax Function",
+      "difficulty": "easy",
+      "category": "Deep Learning",
+      "url": "https://www.deep-ml.com/problems/39",
+      "path": "problems/0039-implementation-of-log-softmax-function",
+      "first_solved_at": "2026-12-29T16:30:17.119Z",
+      "last_pushed_at": "2026-12-29T16:30:17.119Z",
+      "language": "python",
+      "lines": 25
     }
   }
 }
